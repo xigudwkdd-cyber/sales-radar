@@ -1833,6 +1833,36 @@
       ` : '');
     }
 
+
+    // 구인선행 카드의 '인허가 전' 판정: 카드 상태값·라벨과 행안부 인허가 기록을 함께 대조한다
+    // (sync_jobs.py가 realJobsData를 다시 생성해도 status 필드 없이 statusLabel만 남으므로 라벨+인허가 기록으로 판정)
+    function isPrelicenseJob(item) {
+      if (!item) return false;
+      if (item.status === 'prelicense') return true;
+      const label = String(item.statusLabel || '');
+      if (label.indexOf('인허가 전') !== -1 || label.indexOf('🚨') !== -1) return true;
+      const key = normJobName(item.name);
+      if (!key) return false;
+      const licensedEntry = openingsData.some(function(o) {
+        if (normJobName(o.name) !== key) return false;
+        const st = String(o.status || '');
+        return st === 'licensed' || st === 'converted';
+      });
+      return !licensedEntry;
+    }
+
+    // 상호 비교용 정규화 (공백·괄호 제거)
+    function normJobName(v) {
+      const str = String(v || '');
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charAt(i);
+        if (ch === ' ' || ch === '(' || ch === ')' || ch === '[' || ch === ']') continue;
+        out += ch;
+      }
+      return out;
+    }
+
             const realJobsData = [
   {
     "id": "s_55831541",
@@ -1981,35 +2011,6 @@
     "tip": "경기 파주시 신규 의원급 개원 선행 포착! 인허가 전 원내 의약품/주사제 직납 견적 선제 제안 및 인근 문전약국 처방 연계 타진."
   }
 ];
-
-    // 구인선행 카드의 '인허가 전' 판정: 카드 상태값·라벨과 행안부 인허가 기록을 함께 대조한다
-    // (sync_jobs.py가 realJobsData를 다시 생성해도 status 필드 없이 statusLabel만 남으므로 라벨+인허가 기록으로 판정)
-    function isPrelicenseJob(item) {
-      if (!item) return false;
-      if (item.status === 'prelicense') return true;
-      const label = String(item.statusLabel || '');
-      if (label.indexOf('인허가 전') !== -1 || label.indexOf('🚨') !== -1) return true;
-      const key = normJobName(item.name);
-      if (!key) return false;
-      const licensedEntry = openingsData.some(function(o) {
-        if (normJobName(o.name) !== key) return false;
-        const st = String(o.status || '');
-        return st === 'licensed' || st === 'converted';
-      });
-      return !licensedEntry;
-    }
-
-    // 상호 비교용 정규화 (공백·괄호 제거)
-    function normJobName(v) {
-      const str = String(v || '');
-      let out = '';
-      for (let i = 0; i < str.length; i++) {
-        const ch = str.charAt(i);
-        if (ch === ' ' || ch === '(' || ch === ')' || ch === '[' || ch === ']') continue;
-        out += ch;
-      }
-      return out;
-    }
 
     function renderJobs() {
       const container = document.getElementById('job-list');
