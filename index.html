@@ -982,6 +982,7 @@
 
   <!-- 탭 3: 의약품 품절 & 대체사입 레이더 -->
   <main id="tab-shortage" class="tab-content">
+    <div id="shortage-rank-panel"></div>
     <input type="text" id="shortage-search" class="search-box" placeholder="성분명, 품명, 도매 영업 훅 검색..." oninput="filterShortages()">
     
     <div class="filter-scroll">
@@ -39999,7 +40000,494 @@
     const jobPostingsData = [];
 
     // 3. 의약품 품절 데이터
-        const shortagesData = [
+        const shortageRankData = {
+  "fetchedAt": "2026-12-30 10:08",
+  "weekLabel": "2026년 12월 4주차",
+  "source": "BRP인사이트(바로팜 품절입고알림 신청 데이터 기반 주간) · 팜올플러스",
+  "stats": {
+    "total": 843,
+    "totalDiff": -38,
+    "frequency": 597,
+    "frequencyDiff": 5,
+    "short": 141,
+    "long": 702,
+    "otc": 169,
+    "etc": 674
+  },
+  "newRank": [
+    {
+      "rank": 1,
+      "company": "한국아스트라제네카",
+      "product": "콤비글라이즈서방정5/500mg",
+      "variation": 1,
+      "duration": null
+    },
+    {
+      "rank": 2,
+      "company": "한국산텐제약",
+      "product": "아이커비스점안액0.1% 0.3mL",
+      "variation": 1,
+      "duration": null
+    },
+    {
+      "rank": 3,
+      "company": "셀트리온제약",
+      "product": "누코미트캡슐200mg",
+      "variation": -2,
+      "duration": null
+    },
+    {
+      "rank": 4,
+      "company": "안국약품",
+      "product": "애니크라네오시럽14:1 50mL",
+      "variation": 0,
+      "duration": null
+    },
+    {
+      "rank": 5,
+      "company": "사노피-아벤티스코리아",
+      "product": "란투스주솔로스타 3mL",
+      "variation": 45,
+      "duration": null
+    },
+    {
+      "rank": 6,
+      "company": "대원제약",
+      "product": "대원아미노필린정",
+      "variation": 1,
+      "duration": null
+    },
+    {
+      "rank": 7,
+      "company": "삼일제약",
+      "product": "헤르페시드안연고 3.5g",
+      "variation": 3,
+      "duration": null
+    },
+    {
+      "rank": 8,
+      "company": "경동제약",
+      "product": "페노바정",
+      "variation": 108,
+      "duration": null
+    },
+    {
+      "rank": 9,
+      "company": "국제약품",
+      "product": "유타날캡슐",
+      "variation": 5,
+      "duration": null
+    },
+    {
+      "rank": 10,
+      "company": "아주약품",
+      "product": "아나레보정",
+      "variation": 1,
+      "duration": null
+    },
+    {
+      "rank": 11,
+      "company": "경동제약",
+      "product": "스폴론정",
+      "variation": 7,
+      "duration": null
+    },
+    {
+      "rank": 12,
+      "company": "알리코제약",
+      "product": "패북소정40mg",
+      "variation": 43,
+      "duration": null
+    },
+    {
+      "rank": 13,
+      "company": "한국얀센",
+      "product": "콘서타OROS서방정27mg",
+      "variation": 9,
+      "duration": null
+    },
+    {
+      "rank": 14,
+      "company": "한국얀센",
+      "product": "콘서타OROS서방정36mg",
+      "variation": 10,
+      "duration": null
+    },
+    {
+      "rank": 15,
+      "company": "동구바이오제약",
+      "product": "프로코푸정",
+      "variation": -6,
+      "duration": null
+    },
+    {
+      "rank": 16,
+      "company": "한미약품",
+      "product": "한미유리아크림200mg 50g",
+      "variation": 0,
+      "duration": null
+    },
+    {
+      "rank": 17,
+      "company": "동구바이오제약",
+      "product": "엘로틴캡슐",
+      "variation": -5,
+      "duration": null
+    },
+    {
+      "rank": 18,
+      "company": "한국얀센",
+      "product": "콘서타OROS서방정18mg",
+      "variation": 11,
+      "duration": null
+    },
+    {
+      "rank": 19,
+      "company": "한국아스트라제네카",
+      "product": "크레스토정5mg",
+      "variation": -11,
+      "duration": null
+    },
+    {
+      "rank": 20,
+      "company": "갈더마코리아",
+      "product": "엘크라넬알파액0.025% 100mL",
+      "variation": -14,
+      "duration": null
+    }
+  ],
+  "longRank": [
+    {
+      "rank": 1,
+      "company": "대웅제약",
+      "product": "다이아벡스정250mg",
+      "variation": 0,
+      "duration": 211
+    },
+    {
+      "rank": 2,
+      "company": "제이더블유중외제약",
+      "product": "듀락칸시럽 15mL",
+      "variation": 0,
+      "duration": 211
+    },
+    {
+      "rank": 3,
+      "company": "제이더블유중외제약",
+      "product": "듀락칸이지시럽 15mL",
+      "variation": 0,
+      "duration": 211
+    },
+    {
+      "rank": 4,
+      "company": "제이더블유중외제약",
+      "product": "듀락칸이지시럽 500mL",
+      "variation": 0,
+      "duration": 211
+    },
+    {
+      "rank": 5,
+      "company": "대웅제약",
+      "product": "우루사정100mg",
+      "variation": 0,
+      "duration": 211
+    },
+    {
+      "rank": 6,
+      "company": "종근당",
+      "product": "이모튼캡슐300mg",
+      "variation": 0,
+      "duration": 211
+    },
+    {
+      "rank": 7,
+      "company": "부광약품",
+      "product": "훼로바유서방정",
+      "variation": 0,
+      "duration": 211
+    },
+    {
+      "rank": 8,
+      "company": "영진약품",
+      "product": "하모닐란액 200mL",
+      "variation": 0,
+      "duration": 164
+    },
+    {
+      "rank": 9,
+      "company": "동국제약",
+      "product": "비카페롤플러스정",
+      "variation": 0,
+      "duration": 159
+    },
+    {
+      "rank": 10,
+      "company": "한국릴리",
+      "product": "심발타캡슐60mg",
+      "variation": 0,
+      "duration": 148
+    },
+    {
+      "rank": 11,
+      "company": "한국파마",
+      "product": "락티케어제마지스로션0.25% 20g",
+      "variation": 0,
+      "duration": 142
+    },
+    {
+      "rank": 12,
+      "company": "부광약품",
+      "product": "알베릭스연질캡슐",
+      "variation": 0,
+      "duration": 141
+    },
+    {
+      "rank": 13,
+      "company": "부광약품",
+      "product": "파자임95mg이중정",
+      "variation": 0,
+      "duration": 133
+    },
+    {
+      "rank": 14,
+      "company": "다림바이오텍",
+      "product": "디카맥스디정",
+      "variation": 0,
+      "duration": 127
+    },
+    {
+      "rank": 15,
+      "company": "삼일제약",
+      "product": "시카플루이드점안겔",
+      "variation": 0,
+      "duration": 124
+    },
+    {
+      "rank": 16,
+      "company": "종근당",
+      "product": "베자립서방정",
+      "variation": 0,
+      "duration": 120
+    },
+    {
+      "rank": 17,
+      "company": "대웅제약",
+      "product": "다이아벡스정500mg",
+      "variation": 0,
+      "duration": 119
+    },
+    {
+      "rank": 18,
+      "company": "대원제약",
+      "product": "프리비투스현탁액 8mL",
+      "variation": 0,
+      "duration": 113
+    },
+    {
+      "rank": 19,
+      "company": "영진약품",
+      "product": "하모닐란액 500mL",
+      "variation": 0,
+      "duration": 113
+    },
+    {
+      "rank": 20,
+      "company": "대웅제약",
+      "product": "우루사정200mg",
+      "variation": 0,
+      "duration": 111
+    }
+  ],
+  "distributors": [
+    {
+      "rank": 1,
+      "name": "제뉴원사이언스",
+      "short": 4,
+      "long": 42,
+      "total": 46
+    },
+    {
+      "rank": 2,
+      "name": "대웅바이오",
+      "short": 6,
+      "long": 27,
+      "total": 33
+    },
+    {
+      "rank": 3,
+      "name": "경동제약",
+      "short": 9,
+      "long": 20,
+      "total": 29
+    },
+    {
+      "rank": 4,
+      "name": "알리코제약",
+      "short": 6,
+      "long": 18,
+      "total": 24
+    },
+    {
+      "rank": 5,
+      "name": "한미약품",
+      "short": 4,
+      "long": 19,
+      "total": 23
+    },
+    {
+      "rank": 6,
+      "name": "종근당",
+      "short": 3,
+      "long": 18,
+      "total": 21
+    },
+    {
+      "rank": 7,
+      "name": "보령바이오파마",
+      "short": 3,
+      "long": 16,
+      "total": 19
+    },
+    {
+      "rank": 8,
+      "name": "삼천당제약",
+      "short": 5,
+      "long": 14,
+      "total": 19
+    },
+    {
+      "rank": 9,
+      "name": "대원제약",
+      "short": 2,
+      "long": 17,
+      "total": 19
+    },
+    {
+      "rank": 10,
+      "name": "보령",
+      "short": 0,
+      "long": 17,
+      "total": 17
+    },
+    {
+      "rank": 11,
+      "name": "제뉴파마",
+      "short": 1,
+      "long": 14,
+      "total": 15
+    },
+    {
+      "rank": 12,
+      "name": "대웅제약",
+      "short": 3,
+      "long": 12,
+      "total": 15
+    },
+    {
+      "rank": 13,
+      "name": "삼일제약",
+      "short": 1,
+      "long": 13,
+      "total": 14
+    },
+    {
+      "rank": 14,
+      "name": "안국약품",
+      "short": 1,
+      "long": 13,
+      "total": 14
+    },
+    {
+      "rank": 15,
+      "name": "셀트리온제약",
+      "short": 2,
+      "long": 12,
+      "total": 14
+    },
+    {
+      "rank": 16,
+      "name": "일동제약",
+      "short": 4,
+      "long": 9,
+      "total": 13
+    },
+    {
+      "rank": 17,
+      "name": "동구바이오제약",
+      "short": 3,
+      "long": 9,
+      "total": 12
+    },
+    {
+      "rank": 18,
+      "name": "마더스제약",
+      "short": 2,
+      "long": 10,
+      "total": 12
+    },
+    {
+      "rank": 19,
+      "name": "한국휴텍스제약",
+      "short": 1,
+      "long": 11,
+      "total": 12
+    },
+    {
+      "rank": 20,
+      "name": "옵투스제약",
+      "short": 2,
+      "long": 9,
+      "total": 11
+    }
+  ],
+  "baropharmTop10": {
+    "weekLabel": "2026년 12월 4주차",
+    "items": [
+      {
+        "rank": 1,
+        "name": "애니디핀정"
+      },
+      {
+        "rank": 2,
+        "name": "리바로젯정1/10mg"
+      },
+      {
+        "rank": 3,
+        "name": "이프람정10mg"
+      },
+      {
+        "rank": 4,
+        "name": "덱시파인정"
+      },
+      {
+        "rank": 5,
+        "name": "글리파정"
+      },
+      {
+        "rank": 6,
+        "name": "옵타벨라점안액 0.4mL"
+      },
+      {
+        "rank": 7,
+        "name": "다이투스정"
+      },
+      {
+        "rank": 8,
+        "name": "탐스민서방정0.2mg"
+      },
+      {
+        "rank": 9,
+        "name": "파렌스장용정"
+      },
+      {
+        "rank": 10,
+        "name": "크래밍정"
+      }
+    ]
+  }
+};
+
+    const shortagesData = [
   {
     "id": 201,
     "seq": "2548",
@@ -41266,8 +41754,61 @@
     function filterOpenings() { renderOpenings(); }
     function filterJobs() { renderJobs(); }
 
+    // 3-0. 바로팜 품절 입고알림 주간 순위 패널 (BRP인사이트 공개 API · 팜올플러스)
+    function renderShortageRank() {
+      const panel = document.getElementById('shortage-rank-panel');
+      if (!panel) return;
+      if (typeof shortageRankData === 'undefined' || !shortageRankData) { panel.innerHTML = ''; return; }
+      const d = shortageRankData;
+      if (!d.newRank || !d.newRank.length) { panel.innerHTML = ''; return; }
+      const esc = s => String(s == null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split(String.fromCharCode(34)).join('&quot;');
+      const vTxt = v => v > 0 ? `▲ ${v}` : (v < 0 ? `▼ ${Math.abs(v)}` : '-');
+      const vCol = v => v > 0 ? '#f87171' : (v < 0 ? '#60a5fa' : '#94a3b8');
+      const st = d.stats || {};
+      const diffTxt = (st.totalDiff > 0 ? '▲ ' : (st.totalDiff < 0 ? '▼ ' : '')) + Math.abs(st.totalDiff || 0) + '개';
+      const newRows = (d.newRank || []).map(x => `<tr>
+        <td style="padding:4px 6px;color:#facc15;font-weight:800;">${x.rank}</td>
+        <td style="padding:4px 6px;color:#94a3b8;font-size:0.74rem;">${esc(x.company)}</td>
+        <td style="padding:4px 6px;color:#e2e8f0;font-weight:600;">${esc(x.product)}</td>
+        <td style="padding:4px 6px;text-align:right;color:${vCol(x.variation)};font-weight:700;font-size:0.74rem;">${vTxt(x.variation)}</td>
+      </tr>`).join('');
+      const longRows = (d.longRank || []).map(x => `<tr>
+        <td style="padding:4px 6px;color:#facc15;font-weight:800;">${x.rank}</td>
+        <td style="padding:4px 6px;color:#94a3b8;font-size:0.74rem;">${esc(x.company)}</td>
+        <td style="padding:4px 6px;color:#e2e8f0;font-weight:600;">${esc(x.product)}</td>
+        <td style="padding:4px 6px;text-align:right;color:#fca5a5;font-weight:700;font-size:0.74rem;">${x.duration ? Math.round(x.duration/7) + '주' : '-'}</td>
+      </tr>`).join('');
+      const distRows = (d.distributors || []).slice(0, 10).map(x => `<tr>
+        <td style="padding:3px 6px;color:#facc15;font-weight:800;">${x.rank}</td>
+        <td style="padding:3px 6px;color:#e2e8f0;">${esc(x.name)}</td>
+        <td style="padding:3px 6px;text-align:right;color:#fca5a5;">${x.total}개</td>
+      </tr>`).join('');
+      const bph = d.baropharmTop10 || {};
+      const bphChips = (bph.items || []).map(x => `<div style="display:inline-flex;gap:5px;align-items:center;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);border-radius:7px;padding:4px 8px;font-size:0.76rem;margin:2px;"><b style="color:#38bdf8;">${x.rank}</b><span>${esc(x.name)}</span></div>`).join('');
+      const tbl = (rows, cols) => `<table style="width:100%;border-collapse:collapse;font-size:0.8rem;margin-top:4px;">${rows}</table>`;
+      panel.innerHTML = `
+      <div class="radar-card" style="border-left:4px solid #38bdf8;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong style="font-size:0.95rem;color:#e2e8f0;">📊 바로팜 품절 입고알림 순위 · ${esc(d.weekLabel || '주간')}</strong>
+          <span style="font-size:0.7rem;color:#94a3b8;">갱신 ${esc(d.fetchedAt || '')}</span>
+        </div>
+        <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:8px;">전체 품절 <b style="color:#f87171;">${st.total}개</b> <span style="color:${st.totalDiff < 0 ? '#60a5fa' : '#f87171'};">(${diffTxt})</span> · 단기 ${st.short} · 장기 ${st.long} · 다빈도 ${st.frequency}</div>
+        <div style="font-size:0.8rem;font-weight:700;color:#38bdf8;margin-top:6px;">🆕 신규 품절 진입 TOP 20 (순위중요!)</div>
+        ${tbl(newRows)}
+        <div style="font-size:0.8rem;font-weight:700;color:#38bdf8;margin-top:12px;">⏳ 장기 품절 지속 TOP 20 (품절 주간)</div>
+        ${tbl(longRows)}
+        <div style="font-size:0.8rem;font-weight:700;color:#38bdf8;margin-top:12px;">🏭 제약사별 품절 TOP 10</div>
+        ${tbl(distRows)}
+        <div style="font-size:0.8rem;font-weight:700;color:#38bdf8;margin-top:12px;">💊 팜올플러스 품절 의약품 TOP 10 (${esc(bph.weekLabel || d.weekLabel || '주간')} · 신규진입)</div>
+        <div style="margin-top:4px;">${bphChips}</div>
+        <div style="font-size:0.68rem;color:#64748b;margin-top:8px;">출처: ${esc(d.source || 'BRP인사이트 · 팜올플러스')} · 원자료: 바로팜 약국 품절입고알림 신청 데이터</div>
+      </div>
+      `;
+    }
+
     // 3. 품절 레이더 렌더링
     function renderShortages() {
+      renderShortageRank();
       const container = document.getElementById('shortage-list');
       const search = document.getElementById('shortage-search').value.toLowerCase();
 
